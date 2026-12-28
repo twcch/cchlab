@@ -23,9 +23,13 @@ screen = pg.display.set_mode((width, height))
 # 設定遊戲標題
 pg.display.set_caption("貪食蛇")
 
-snake = []
+snake = [(0, 2), (0, 1), (0, 0)]
 direction = const.RIGHT
 apples = set()
+
+def ij_to_xy_ul(i, j):
+    return (j * inter, i * inter)
+
 def reset():
     pass
 
@@ -46,6 +50,22 @@ def draw():
     bg = pg.Surface(screen.get_size())
     # 把畫布填滿某個顏色
     bg.fill(const.COLOR_BG)
+    
+    # 畫蛇
+    i, j = snake[0]
+    x, y = ij_to_xy_ul(i, j)
+    pg.draw.rect(bg, const.COLOR_SNAKE_HEAD, (x, y, inter, inter), 0)
+    
+    for i, j in snake[1:]:
+        x, y = ij_to_xy_ul(i, j)
+        pg.draw.rect(bg, const.COLOR_SNAKE_BODY, (x, y, inter, inter), 0)
+    
+    # 畫直線
+    for i in range(col + 1):
+        pg.draw.line(bg, const.COLOR_LINE, (inter * i, 0), (inter * i, height), 1)
+    
+    for i in range(row + 1):
+        pg.draw.line(bg, const.COLOR_LINE, (0, inter * i), (width, inter * i), 1)
 
     # 你要把圖層放到上一層
     screen.blit(bg, (0, 0))
