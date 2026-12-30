@@ -1,3 +1,4 @@
+# constants.py
 COLOR_BG = (235, 204, 167)
 COLOR_LINE = (100, 100, 100)
 COLOR_SNAKE_BODY = (242, 80, 237)
